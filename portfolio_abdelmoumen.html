@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelmoumen Ghoul – Planification Industrielle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d1117;
+  --steel: #1c2b3a;
+  --mid: #2d4a63;
+  --gold: #c8a84b;
+  --gold2: #e4c97e;
+  --smoke: #f4f1eb;
+  --paper: #faf8f4;
+  --line: #e0dbd0;
+  --muted: #7a8b9a;
+  --white: #ffffff;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 18px 60px;
+  background: rgba(13,17,23,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(200,168,75,0.15);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.nav-links { display:flex; gap:36px; }
+.nav-links a {
+  font-size: 13px; font-weight:500; letter-spacing:0.08em;
+  text-transform: uppercase; color: rgba(255,255,255,0.6);
+  text-decoration: none; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 60px 80px;
+}
+
+.hero-bg {
+  position: absolute; inset:0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(44,74,100,0.4) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 80% at 20% 80%, rgba(200,168,75,0.08) 0%, transparent 60%);
+}
+
+.hero-grid {
+  position: absolute; inset:0; opacity:0.04;
+  background-image: linear-gradient(rgba(200,168,75,1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(200,168,75,1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content { position:relative; z-index:2; max-width:700px; }
+
+.hero-tag {
+  display: inline-flex; align-items:center; gap:8px;
+  background: rgba(200,168,75,0.12);
+  border: 1px solid rgba(200,168,75,0.3);
+  border-radius: 50px; padding: 6px 18px;
+  font-size: 11px; letter-spacing:0.12em; text-transform:uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 8vw, 90px);
+  font-weight: 700; line-height: 0.95;
+  color: var(--white);
+  animation: fadeUp 0.7s ease both;
+}
+
+.hero-name span { color: var(--gold); }
+
+.hero-role {
+  font-size: 16px; font-weight:300; letter-spacing:0.15em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  margin: 20px 0 36px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-desc {
+  font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.7);
+  max-width: 520px; margin-bottom: 44px;
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero-btns {
+  display: flex; gap:16px; flex-wrap:wrap;
+  animation: fadeUp 1s ease both;
+}
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--ink); padding: 14px 32px; border-radius:4px;
+  font-size:13px; font-weight:600; letter-spacing:0.06em;
+  text-decoration:none; text-transform:uppercase;
+  transition: all 0.3s; box-shadow: 0 8px 30px rgba(200,168,75,0.3);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(200,168,75,0.45); }
+
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:10px;
+  border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8);
+  padding: 14px 32px; border-radius:4px;
+  font-size:13px; font-weight:500; letter-spacing:0.06em;
+  text-decoration:none; text-transform:uppercase;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  position: absolute; right:60px; bottom:80px;
+  display:flex; flex-direction:column; gap:24px;
+  animation: fadeUp 1.1s ease both;
+}
+
+.stat {
+  text-align:right;
+  border-right: 2px solid rgba(200,168,75,0.4);
+  padding-right: 20px;
+}
+
+.stat-num {
+  font-family:'Cormorant Garamond', serif;
+  font-size:38px; font-weight:700; color:var(--gold); line-height:1;
+}
+.stat-label { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-top:4px; }
+
+.scroll-hint {
+  position:absolute; bottom:36px; left:60px;
+  display:flex; align-items:center; gap:12px;
+  font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  animation: fadeUp 1.2s ease both;
+}
+
+.scroll-line {
+  width:40px; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(200,168,75,0.6));
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTIONS ── */
+section { padding: 100px 60px; }
+
+.section-label {
+  display:flex; align-items:center; gap:16px;
+  font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:20px;
+}
+.section-label::before {
+  content:''; width:30px; height:1px; background:var(--gold);
+}
+
+.section-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight:700; line-height:1.1; color:var(--white);
+  margin-bottom:60px;
+}
+
+.section-title em { font-style:italic; color:var(--gold); }
+
+/* ── ABOUT ── */
+.about { background:var(--paper); color:var(--ink); }
+.about .section-label { color:var(--gold); }
+.about .section-title { color:var(--ink); }
+
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;
+}
+
+.about-text p {
+  font-size:16px; line-height:1.85; color:#3a4a5a; margin-bottom:18px;
+}
+
+.about-highlight {
+  background:var(--ink); color:var(--white);
+  border-radius:8px; padding:28px 32px; margin-top:28px;
+}
+
+.about-highlight h4 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:20px; color:var(--gold); margin-bottom:14px;
+}
+
+.about-highlight ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.about-highlight li { font-size:14px; color:rgba(255,255,255,0.75); padding-left:18px; position:relative; }
+.about-highlight li::before { content:'▸'; position:absolute; left:0; color:var(--gold); }
+
+.about-card-col { display:flex; flex-direction:column; gap:16px; }
+
+.info-card {
+  background:var(--white); border:1px solid var(--line);
+  border-radius:8px; padding:22px 24px;
+  display:flex; align-items:center; gap:18px;
+  transition:all 0.3s;
+}
+.info-card:hover { border-color:var(--gold); transform:translateX(4px); box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+
+.info-icon {
+  width:42px; height:42px; border-radius:8px;
+  background:linear-gradient(135deg, var(--ink), var(--mid));
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+}
+
+.info-label { font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+.info-val { font-size:14px; font-weight:600; color:var(--ink); margin-top:3px; }
+
+/* ── EXPERIENCE ── */
+.experience { background:var(--ink); }
+
+.exp-timeline { max-width:800px; }
+
+.exp-entry {
+  display:grid; grid-template-columns:160px 1fr; gap:40px;
+  padding:40px 0; border-bottom:1px solid rgba(255,255,255,0.07);
+  opacity:0; transform:translateY(24px);
+  transition:all 0.6s ease;
+}
+.exp-entry.visible { opacity:1; transform:translateY(0); }
+.exp-entry:last-child { border-bottom:none; }
+
+.exp-date-col { text-align:right; padding-top:6px; }
+
+.exp-year {
+  font-family:'Cormorant Garamond', serif;
+  font-size:28px; font-weight:700; color:var(--gold);
+}
+.exp-period { font-size:12px; color:rgba(255,255,255,0.35); margin-top:4px; letter-spacing:0.06em; }
+
+.exp-dot-line {
+  display:flex; align-items:flex-start; gap:24px;
+}
+
+.exp-dot-wrap {
+  display:flex; flex-direction:column; align-items:center; padding-top:8px;
+}
+.exp-dot2 {
+  width:12px; height:12px; border-radius:50%;
+  background:var(--gold); flex-shrink:0;
+  box-shadow:0 0 12px rgba(200,168,75,0.5);
+}
+.exp-vline {
+  width:1px; flex:1; margin-top:8px;
+  background:linear-gradient(to bottom, rgba(200,168,75,0.4), transparent);
+  min-height:60px;
+}
+
+.exp-body { flex:1; }
+.exp-title { font-family:'Cormorant Garamond', serif; font-size:26px; font-weight:700; color:var(--white); }
+.exp-company2 { font-size:13px; color:var(--gold); font-weight:500; letter-spacing:0.06em; margin:6px 0 16px; }
+
+.exp-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.exp-list li {
+  font-size:14px; color:rgba(255,255,255,0.6); padding-left:18px; position:relative; line-height:1.6;
+}
+.exp-list li::before { content:'—'; position:absolute; left:0; color:var(--gold); }
+
+/* ── SKILLS ── */
+.skills { background: #111820; }
+
+.skills-wrap {
+  display:grid; grid-template-columns:1fr 1fr; gap:60px;
+}
+
+.skill-group-title {
+  font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:24px;
+}
+
+.skill-item { margin-bottom:22px; }
+.skill-top { display:flex; justify-content:space-between; margin-bottom:8px; }
+.skill-name { font-size:14px; font-weight:500; color:rgba(255,255,255,0.85); }
+.skill-pct { font-size:13px; color:var(--gold); font-weight:600; }
+.skill-track { height:3px; background:rgba(255,255,255,0.08); border-radius:10px; overflow:hidden; }
+.skill-fill {
+  height:100%; background:linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius:10px; width:0; transition:width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+.tags-section { margin-top:48px; }
+.tag {
+  display:inline-flex; margin:5px;
+  padding:8px 18px; border-radius:4px;
+  font-size:12px; font-weight:500; letter-spacing:0.06em;
+  border:1px solid rgba(200,168,75,0.3); color:rgba(255,255,255,0.7);
+  transition:all 0.2s;
+}
+.tag:hover { background:rgba(200,168,75,0.12); border-color:var(--gold); color:var(--gold); }
+
+/* ── CERTIFICATIONS ── */
+.certifications { background:var(--paper); }
+.certifications .section-label { color:var(--mid); }
+.certifications .section-title { color:var(--ink); }
+
+.cert-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;
+}
+
+.cert-card {
+  background:var(--white); border:1px solid var(--line);
+  border-radius:10px; padding:28px 24px;
+  position:relative; overflow:hidden;
+  transition:all 0.3s;
+}
+.cert-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--gold), var(--gold2));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.3s;
+}
+.cert-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.1); }
+.cert-card:hover::before { transform:scaleX(1); }
+
+.cert-icon2 { font-size:32px; margin-bottom:16px; }
+.cert-title2 { font-family:'Cormorant Garamond', serif; font-size:20px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.cert-sub2 { font-size:13px; color:var(--muted); }
+
+/* ── LANGUAGES ── */
+.languages { background:var(--ink); }
+
+.lang-grid { display:flex; gap:32px; flex-wrap:wrap; }
+
+.lang-card {
+  flex:1; min-width:180px;
+  border:1px solid rgba(255,255,255,0.1); border-radius:10px;
+  padding:32px 24px; text-align:center;
+  transition:all 0.3s; position:relative; overflow:hidden;
+}
+
+.lang-card:hover { border-color:rgba(200,168,75,0.5); background:rgba(200,168,75,0.05); }
+
+.lang-circle {
+  width:80px; height:80px; border-radius:50%;
+  border:2px solid rgba(200,168,75,0.3);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 16px; font-size:30px;
+  position:relative;
+}
+
+.lang-name2 { font-family:'Cormorant Garamond', serif; font-size:22px; font-weight:700; color:var(--white); }
+.lang-level2 { font-size:12px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-top:6px; }
+
+/* ── CONTACT ── */
+.contact {
+  background: linear-gradient(135deg, var(--steel) 0%, #0d1f30 100%);
+  text-align:center; position:relative; overflow:hidden;
+}
+
+.contact::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,168,75,0.08), transparent);
+}
+
+.contact-content { position:relative; z-index:2; max-width:600px; margin:0 auto; }
+.contact-title { font-family:'Cormorant Garamond', serif; font-size:clamp(36px,5vw,60px); font-weight:700; color:var(--white); margin-bottom:16px; }
+.contact-sub { font-size:16px; color:rgba(255,255,255,0.55); margin-bottom:48px; }
+
+.contact-links { display:flex; flex-direction:column; gap:14px; align-items:center; }
+
+.contact-link {
+  display:inline-flex; align-items:center; gap:14px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px; padding:16px 32px; min-width:320px;
+  font-size:14px; color:rgba(255,255,255,0.8); text-decoration:none;
+  transition:all 0.3s;
+}
+.contact-link:hover { border-color:var(--gold); color:var(--gold); background:rgba(200,168,75,0.08); transform:translateX(4px); }
+.contact-link-icon { font-size:20px; width:28px; text-align:center; }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--ink); border-top:1px solid rgba(255,255,255,0.06);
+  padding:24px 60px; display:flex; align-items:center; justify-content:space-between;
+}
+.footer-logo { font-family:'Cormorant Garamond', serif; font-size:18px; color:var(--gold); }
+.footer-copy { font-size:12px; color:rgba(255,255,255,0.25); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  section { padding:70px 24px; }
+  .hero { padding:120px 24px 100px; }
+  .hero-stats { position:static; margin-top:48px; flex-direction:row; gap:32px; }
+  .stat { text-align:left; border-right:none; border-left:2px solid rgba(200,168,75,0.4); padding-right:0; padding-left:16px; }
+  .about-grid, .skills-wrap, .exp-entry { grid-template-columns:1fr; gap:32px; }
+  .exp-date-col { text-align:left; }
+  footer { flex-direction:column; gap:8px; text-align:center; padding:20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A.Ghoul</div>
+  <div class="nav-links">
+    <a href="#about">À Propos</a>
+    <a href="#experience">Expérience</a>
+    <a href="#skills">Compétences</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">⚙️ Planification Industrielle · Algérie</div>
+    <h1 class="hero-name">Abdelmoumen<br><span>Ghoul</span></h1>
+    <p class="hero-role">Chargé de Planification · Géant Électrique</p>
+    <p class="hero-desc">
+      Professionnel dynamique spécialisé dans l'optimisation des processus de production, la coordination inter-services et la gestion rigoureuse des plannings industriels.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">✉ Me contacter</a>
+      <a href="#experience" class="btn-secondary">Voir mon parcours →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Années d'expérience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Grandes entreprises</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Langues</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Défiler
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">01 · À Propos</div>
+  <h2 class="section-title">Qui suis-<em>je</em> ?</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Professionnel motivé et polyvalent basé à Bordj Bou Arreridj, Algérie. Mon parcours m'a conduit de l'opération de machines d'injection plastique chez <strong>Condor Electronics</strong> à la gestion commerciale, jusqu'à mon poste actuel de Chargé de Planification chez <strong>Géant Électrique</strong>.</p>
+      <p>Cette diversité d'expériences m'a forgé une vision globale de la chaîne industrielle et une capacité d'adaptation face à tout type d'environnement professionnel.</p>
+      <div class="about-highlight">
+        <h4>Points forts</h4>
+        <ul>
+          <li>Suivi rigoureux des plannings de production</li>
+          <li>Coordination efficace entre services</li>
+          <li>Maîtrise de Microsoft Office (Excel, Word, PPT)</li>
+          <li>Gestion des stocks et anticipation des ruptures</li>
+          <li>Travail sous pression avec respect des délais</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-card-col">
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Localisation</div>
+          <div class="info-val">Bordj Bou Arreridj, Algérie</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🏭</div>
+        <div>
+          <div class="info-label">Poste actuel</div>
+          <div class="info-val">Chargé de Planification · Géant Électrique</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📅</div>
+        <div>
+          <div class="info-label">Date de naissance</div>
+          <div class="info-val">28 Février 1995</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Téléphone</div>
+          <div class="info-val">0561 13 23 35</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val">ghmoumen7@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">02 · Parcours</div>
+  <h2 class="section-title">Expériences<br><em>Professionnelles</em></h2>
+  <div class="exp-timeline">
+
+    <div class="exp-entry">
+      <div class="exp-date-col">
+        <div class="exp-year">2025</div>
+        <div class="exp-period">Présent</div>
+      </div>
+      <div class="exp-dot-line">
+        <div class="exp-dot-wrap">
+          <div class="exp-dot2"></div>
+          <div class="exp-vline"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Chargé de Planification Industrielle</div>
+          <div class="exp-company2">🏭 GÉANT ÉLECTRIQUE · Bordj Bou Arreridj</div>
+          <ul class="exp-list">
+            <li>Suivi et mise à jour quotidienne du planning de production</li>
+            <li>Coordination entre les services production, logistique et qualité</li>
+            <li>Optimisation des délais et réduction des écarts de planning</li>
+            <li>Anticipation des ruptures matières et gestion des aléas</li>
+            <li>Reporting régulier à la direction sur l'avancement des plans</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-date-col">
+        <div class="exp-year">2023</div>
+        <div class="exp-period">1 an et demi</div>
+      </div>
+      <div class="exp-dot-line">
+        <div class="exp-dot-wrap">
+          <div class="exp-dot2" style="background:#6b7d8e;box-shadow:0 0 12px rgba(107,125,142,0.4)"></div>
+          <div class="exp-vline" style="background:linear-gradient(to bottom,rgba(107,125,142,0.4),transparent)"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Opérateur Machine – Injection Plastique</div>
+          <div class="exp-company2">🏭 CONDOR ELECTRONICS · Bordj Bou Arreridj</div>
+          <ul class="exp-list">
+            <li>Conduite et surveillance des machines d'injection plastique</li>
+            <li>Contrôle qualité des pièces selon les normes internes</li>
+            <li>Maintenance de premier niveau des équipements</li>
+            <li>Respect strict des cadences et objectifs de production</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-date-col">
+        <div class="exp-year">2020</div>
+        <div class="exp-period">3 ans</div>
+      </div>
+      <div class="exp-dot-line">
+        <div class="exp-dot-wrap">
+          <div class="exp-dot2" style="background:#4a5a6a;box-shadow:0 0 12px rgba(74,90,106,0.3)"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Responsable Commercial & Gestion</div>
+          <div class="exp-company2">🍕 RESTAURATION – Pizzeria / Fast Food</div>
+          <ul class="exp-list">
+            <li>Gestion complète des opérations quotidiennes</li>
+            <li>Relation client et fidélisation de la clientèle</li>
+            <li>Gestion des stocks et approvisionnements</li>
+            <li>Optimisation des coûts et organisation du travail</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">03 · Compétences</div>
+  <h2 class="section-title">Mes <em>Skills</em></h2>
+  <div class="skills-wrap">
+    <div>
+      <div class="skill-group-title">Compétences Techniques</div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Planification Industrielle</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Gestion des Stocks</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Microsoft Excel</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Contrôle Qualité</span><span class="skill-pct">75%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Injection Plastique</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Compétences Transversales</div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Organisation & Gestion du Temps</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Coordination Inter-services</span><span class="skill-pct">85%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Travail en Équipe</span><span class="skill-pct">95%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Communication Professionnelle</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Adaptabilité</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tags-section">
+    <div class="skill-group-title" style="margin-bottom:16px;">Outils & Technologies</div>
+    <span class="tag">Microsoft Excel</span>
+    <span class="tag">Microsoft Word</span>
+    <span class="tag">Microsoft PowerPoint</span>
+    <span class="tag">Planification Production</span>
+    <span class="tag">Optimisation Planning</span>
+    <span class="tag">Gestion Stocks</span>
+    <span class="tag">Contrôle Qualité</span>
+    <span class="tag">Reporting</span>
+    <span class="tag">Coordination</span>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certifications">
+  <div class="section-label">04 · Formation</div>
+  <h2 class="section-title">Formations &<br><em>Certifications</em></h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon2">💻</div>
+      <div class="cert-title2">Opérateur Informatique</div>
+      <div class="cert-sub2">Diplôme · Bureautique & Informatique</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon2">📦</div>
+      <div class="cert-title2">Gestion des Stocks</div>
+      <div class="cert-sub2">Certificat · Supply Chain & Logistique</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon2">⚡</div>
+      <div class="cert-title2">Électricité Automobile</div>
+      <div class="cert-sub2">Certificat · Technique</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon2">📊</div>
+      <div class="cert-title2">Microsoft Office</div>
+      <div class="cert-sub2">Excel · Word · PowerPoint — Maîtrise complète</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="languages">
+  <div class="section-label">05 · Langues</div>
+  <h2 class="section-title">Mes <em>Langues</em></h2>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-circle">🇩🇿</div>
+      <div class="lang-name2">Arabe</div>
+      <div class="lang-level2">Langue maternelle</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-circle">🇫🇷</div>
+      <div class="lang-name2">Français</div>
+      <div class="lang-level2">Niveau intermédiaire</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-circle">🇬🇧</div>
+      <div class="lang-name2">Anglais</div>
+      <div class="lang-level2">Niveau intermédiaire</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-content">
+    <div class="section-label" style="justify-content:center; color:rgba(200,168,75,0.7)">06 · Contact</div>
+    <h2 class="contact-title">Travaillons<br>ensemble</h2>
+    <p class="contact-sub">Disponible pour toute opportunité professionnelle en Algérie</p>
+    <div class="contact-links">
+      <a href="tel:0561132335" class="contact-link">
+        <span class="contact-link-icon">📞</span> 0561 13 23 35
+      </a>
+      <a href="mailto:ghmoumen7@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉️</span> ghmoumen7@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/abdelmoumen-ghoul" class="contact-link">
+        <span class="contact-link-icon">in</span> linkedin.com/in/abdelmoumen-ghoul
+      </a>
+      <div class="contact-link" style="cursor:default">
+        <span class="contact-link-icon">📍</span> Bordj Bou Arreridj, Algérie
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Abdelmoumen Ghoul</div>
+  <div class="footer-copy">© 2025 · Chargé de Planification Industrielle</div>
+</footer>
+
+<script>
+// Animate skill bars on scroll
+const fills = document.querySelectorAll('.skill-fill');
+const entries = document.querySelectorAll('.exp-entry');
+
+const observer = new IntersectionObserver(els => {
+  els.forEach(el => {
+    if(el.isIntersecting) {
+      if(el.target.classList.contains('skill-fill')) {
+        el.target.style.width = el.target.dataset.width + '%';
+      }
+      if(el.target.classList.contains('exp-entry')) {
+        el.target.classList.add('visible');
+      }
+    }
+  });
+}, { threshold: 0.2 });
+
+fills.forEach(f => observer.observe(f));
+entries.forEach(e => observer.observe(e));
+</script>
+
+</body>
+</html>
